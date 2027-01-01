@@ -18,12 +18,11 @@
       body {
         margin: 0;
         min-height: 100vh;
-        display: grid;
-        place-items: center;
+        padding: clamp(1.25rem, 4vw, 4rem);
       }
 
       main {
-        text-align: center;
+        width: 100%;
       }
 
       h1,
@@ -31,23 +30,99 @@
         margin: 0;
       }
 
+      .topbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: flex-start;
+        gap: 2rem;
+      }
+
       h1 {
-        font-size: clamp(3rem, 10vw, 7rem);
-        font-weight: 700;
+        font-family: Inter, "Avenir Next", "Segoe UI", sans-serif;
+        font-size: clamp(2rem, 7vw, 7.5rem);
+        font-weight: 600;
         letter-spacing: -0.06em;
         line-height: 0.95;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+
+      nav a {
+        color: inherit;
+        font-size: 0.9rem;
+        font-weight: 400;
+        text-decoration: none;
+        text-transform: lowercase;
+        transition: opacity 160ms ease;
+      }
+
+      nav a:hover,
+      nav a:focus-visible {
+        opacity: 0.55;
+      }
+
+      .intro {
+        text-align: right;
+      }
+
+      .linkedin-link {
+        display: inline-block;
+        margin-top: 1rem;
+        color: #0a66c2;
+        font-size: 0.9rem;
+        font-weight: 400;
+        text-decoration: none;
+      }
+
+      .linkedin-link:hover,
+      .linkedin-link:focus-visible {
+        text-decoration: underline;
       }
 
       p {
         margin-top: 0.75rem;
         font-size: clamp(1rem, 2vw, 1.25rem);
       }
+
+      @media (max-width: 760px) {
+        .topbar {
+          gap: 1rem;
+        }
+
+        h1 {
+          font-size: clamp(1.15rem, 7vw, 3rem);
+        }
+      }
     </style>
   </head>
   <body>
     <main>
-      <h1>Lex Mopas</h1>
-      <p>Personal website, 2027</p>
+      <header class="topbar" id="home">
+        <nav aria-label="Main navigation">
+          <a href="#home" aria-current="page">home</a>
+          <a href="#projects">projects</a>
+          <a href="#about">about</a>
+        </nav>
+        <div class="intro">
+          <h1>LEX MOPAS</h1>
+          <p>Personal website, 2027</p>
+          <a
+            class="linkedin-link"
+            href="https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile&amp;lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BhnQSOiART828RTZorur1ZA%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+      </header>
     </main>
   </body>
 </html>
